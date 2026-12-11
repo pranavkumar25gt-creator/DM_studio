@@ -15,8 +15,9 @@ a{color:inherit;text-decoration:none;touch-action:manipulation}button{font:inher
 /* header */
 header{position:fixed;inset:0 0 auto 0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding:calc(22px + env(safe-area-inset-top,0px)) 3vw 14px;transition:background .5s,padding .5s,border-color .5s;border-bottom:1px solid transparent;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
 header.solid{background:rgba(15,16,18,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom-color:rgba(255,255,255,.08);padding-top:calc(14px + env(safe-area-inset-top,0px))}
-.brand{justify-self:start;display:flex;align-items:center;gap:11px;font-size:17px;font-weight:600;text-transform:none;letter-spacing:-.015em;white-space:nowrap}
-.dots{width:27px;height:27px;background:radial-gradient(circle,#fff 2.7px,transparent 3.3px) 0 0/9px 9px;flex-shrink:0}
+.brand{justify-self:start;display:flex;align-items:center;flex-shrink:0}
+.brand img{height:38px;width:auto;display:block;object-fit:contain;transition:transform .35s var(--ease),opacity .35s}
+.brand:hover img{opacity:.88;transform:translateY(-1px)}
 .pills{justify-self:center;display:flex;align-items:center;gap:3px;padding:5px;border-radius:99px;background:rgba(15,16,18,.52);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.28)}
 .pills a{height:35px;padding:0 18px;display:grid;place-items:center;border-radius:99px;color:rgba(255,255,255,.78);white-space:nowrap;transition:background .35s,color .35s,transform .35s var(--ease)}
 .pills a:hover{color:#fff;background:rgba(255,255,255,.1)}
@@ -193,16 +194,27 @@ footer{padding:2.5rem 5vw calc(2.5rem + env(safe-area-inset-bottom,0px));display
 /* toast */
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:90;padding:12px 22px;border-radius:99px;background:#fff;color:#111;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.35s var(--ease);box-shadow:0 12px 32px rgba(0,0,0,.45)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-@media(max-width:1280px){.pills a{padding:0 14px}}
-@media(max-width:1100px){.pills a{padding:0 11px;font-size:11px}.acts .cta-pill{padding:0 14px}.process{grid-template-columns:repeat(2,1fr)}}
+/* services section */
+.srv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem;margin-top:3.2rem}
+.srv-group{padding:clamp(1.5rem,2.6vw,2.2rem);border-radius:22px;border:1px solid rgba(255,255,255,.12);background:radial-gradient(110% 90% at 100% 0%,rgba(251,238,224,.05),transparent 60%),rgba(255,255,255,.02)}
+.srv-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:1.2rem;padding-bottom:.9rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.srv-head h3{font-size:1.25rem;letter-spacing:-.02em}
+.srv-head span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);opacity:.85}
+.srv-list{display:grid;grid-template-columns:repeat(2,1fr);gap:.65rem}
+.srv-item{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.85rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.02);font-size:.92rem;font-weight:500;text-align:left;transition:transform .3s var(--ease),border-color .3s,background .3s,color .3s}
+.srv-item i{font-style:normal;opacity:.45;transition:transform .3s var(--ease),opacity .3s}
+.srv-item:hover{border-color:var(--cream);background:rgba(251,238,224,.08);color:var(--cream);transform:translateY(-2px)}
+.srv-item:hover i{opacity:1;transform:translateX(3px)}
+@media(max-width:1280px){.pills a{padding:0 12px;font-size:11px}}
+@media(max-width:1100px){.pills a{padding:0 9px;font-size:10.5px}.acts .cta-pill{padding:0 14px}.process{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){
  header{display:flex;justify-content:space-between;padding-left:5vw;padding-right:5vw}
  .pills{display:none}.burger{display:grid}.acts{gap:10px}.acts .cta-pill{padding:0 14px;height:40px}.acts .cta-pill span{display:none}
- .two,.f,.contact-wrap,.dv-grid,.team,.process,.card.stack-card,.str-card{grid-template-columns:1fr}
+ .two,.f,.contact-wrap,.dv-grid,.team,.process,.card.stack-card,.str-card,.srv-grid,.srv-list{grid-template-columns:1fr}
  .card.stack-card{min-height:auto;border-radius:22px}.card.stack-card .im{min-height:210px;aspect-ratio:16/10}
  .card.stack-card .im:after{background:linear-gradient(180deg,transparent 50%,rgba(22,23,26,.72) 88%,#16171a 100%)}
  .stack-item{top:calc(68px + var(--i,0) * 10px)}.stack-wrap{gap:2.2rem;padding-bottom:3vh}
- .stats{gap:1rem}.tags{display:none}.brand{font-size:17px}.dots{width:24px;height:24px;background-size:8px 8px}
+ .stats{gap:1rem}.tags{display:none}.brand img{height:30px}
  header.solid{background:rgba(19,20,21,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}.foot{justify-content:center}.hint{bottom:calc(86px + env(safe-area-inset-bottom,0px))}.bar{display:none}
  input,textarea{font-size:16px}.dv-crumb{display:none}
 }
@@ -217,11 +229,11 @@ footer{padding:2.5rem 5vw calc(2.5rem + env(safe-area-inset-bottom,0px));display
 </head>
 <body>
 <header id="hd">
- <a class="brand" href="#home" aria-label="DM Design Studio home"><span class="dots"></span>DM Design Studio</a>
- <nav class="pills" aria-label="Primary"><a href="#home" class="on">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#sketch-to-reality">Sketch to Reality</a><a href="#contact">Contact</a></nav>
+ <a class="brand" href="#home" aria-label="DM Design Studio home"><img src="assets/logo.png" alt="DM Design Studio" width="1009" height="337" decoding="async"></a>
+ <nav class="pills" aria-label="Primary"><a href="#home" class="on">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#sketch-to-reality">Sketch to Reality</a><a href="#contact">Contact</a></nav>
  <div class="acts"><a class="cta-pill" href="#contact"><span>Let’s talk</span><svg viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 8h26M19 1l7 7-7 7"/></svg></a><button class="burger" id="bg" aria-label="Menu" aria-expanded="false"><span><i></i><i></i></span></button></div>
 </header>
-<div class="menu" id="menu"><a href="#home" class="on">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#sketch-to-reality">Sketch to Reality</a><a href="#contact">Contact</a></div>
+<div class="menu" id="menu"><a href="#home" class="on">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#sketch-to-reality">Sketch to Reality</a><a href="#contact">Contact</a></div>
 
 <div class="track" id="home">
  <div class="stage" id="stage">
@@ -267,6 +279,45 @@ footer{padding:2.5rem 5vw calc(2.5rem + env(safe-area-inset-bottom,0px));display
    <div class="aw-row"><b>2024</b><div>Basalt Terrace — European Landscape &amp; Craft Prize</div><span>Winner</span></div>
    <div class="aw-row"><b>2023</b><div>Amber Pavilion — Daylight &amp; Timber Citation</div><span>Commended</span></div>
    <div class="aw-row"><b>2022</b><div>DM Design Studio — Emerging Practice of the Year</div><span>Finalist</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="services"><div class="eyebrow rv">Services</div><h2 class="t rv">Everything from first <em>sketch</em> to final polish.</h2>
+ <div class="srv-grid">
+  <div class="srv-group rv">
+   <div class="srv-head"><h3>Design &amp; Visualization</h3><span>01 · Concept</span></div>
+   <div class="srv-list">
+    <button type="button" class="srv-item" data-service="3D Designing"><span>3D Designing</span><i>→</i></button>
+    <button type="button" class="srv-item" data-service="Still Renders"><span>Still Renders</span><i>→</i></button>
+    <button type="button" class="srv-item" data-service="Walkthrough Videos"><span>Walkthrough Videos</span><i>→</i></button>
+    <button type="button" class="srv-item" data-service="Detailed Drawings"><span>Detailed Drawings</span><i>→</i></button>
+    <button type="button" class="srv-item" data-service="Material Selection"><span>Material Selection</span><i>→</i></button>
+    <button type="button" class="srv-item" data-service="Estimation"><span>Estimation</span><i>→</i></button>
+   </div>
+  </div>
+  <div class="srv-group rv" style="--d:.08s">
+   <div class="srv-head"><h3>Civil &amp; Core Works</h3><span>02 · Structure</span></div>
+   <div class="srv-list">
+    <button type="button" class="srv-item" data-service="Civil Work"><span>Civil Work</span><i>→</i></button>
+    <button type="button" class="srv-item" data-service="False Ceiling"><span>False Ceiling</span><i>→</i></button>
+    <button type="button" class="srv-item" data-service="Plumbing"><span>Plumbing</span><i>→</i></button>
+   </div>
+  </div>
+  <div class="srv-group rv" style="--d:.12s">
+   <div class="srv-head"><h3>Joinery &amp; Finishes</h3><span>03 · Craft</span></div>
+   <div class="srv-list">
+    <button type="button" class="srv-item" data-service="Wooden Works"><span>Wooden Works</span><i>→</i></button>
+    <button type="button" class="srv-item" data-service="Beds &amp; Sofa"><span>Beds &amp; Sofa</span><i>→</i></button>
+    <button type="button" class="srv-item" data-service="Paint &amp; Polish Work"><span>Paint &amp; Polish Work</span><i>→</i></button>
+   </div>
+  </div>
+  <div class="srv-group rv" style="--d:.16s">
+   <div class="srv-head"><h3>Glass &amp; Fenestration</h3><span>04 · Envelope</span></div>
+   <div class="srv-list">
+    <button type="button" class="srv-item" data-service="Glass Work"><span>Glass Work</span><i>→</i></button>
+    <button type="button" class="srv-item" data-service="Aluminum &amp; UPVC"><span>Aluminum &amp; UPVC</span><i>→</i></button>
+   </div>
   </div>
  </div>
 </section>
@@ -395,7 +446,7 @@ function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
 var track=$('#home'),target=0,cur=0,mx=0,my=0,cx=0,cy=0,t0=performance.now(),lastNow=t0,isTouch=matchMedia('(hover:none)').matches,heroRaf=0,trackMax=1,trackH=1,secTops={},els={shade:$('#shade'),rev:$('#rev'),foot:$('#foot'),hint:$('#hint'),fill:$('#fill'),hd:$('#hd')};
 function cacheMetrics(){
  trackH=track.offsetHeight;trackMax=Math.max(1,trackH-innerHeight);
- ['about','projects','sketch-to-reality','contact'].forEach(function(id){var el=$('#'+id);if(el)secTops[id]=el.offsetTop});
+ ['about','services','projects','sketch-to-reality','contact'].forEach(function(id){var el=$('#'+id);if(el)secTops[id]=el.offsetTop});
 }
 function wakeHero(){if(!heroRaf){lastNow=performance.now();heroRaf=requestAnimationFrame(frame)}}
 function read(){target=clamp(scrollY/trackMax,0,1);wakeHero()}
@@ -425,7 +476,7 @@ function frame(now){
 }
 layout();cacheMetrics();(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){layout();cacheMetrics()});addEventListener('load',function(){layout();cacheMetrics()});read();wakeHero();
 /* nav & routing */
-var ids=['home','about','projects','sketch-to-reality','contact'],links=$$('.pills a,.menu a'),menu=$('#menu'),bg=$('#bg'),dv=$('#detail-view'),dvBody=$('#dv-body'),dvCrumb=$('#dv-crumb'),skOverlay=$('#sketch-overlay'),skFrame=$('#sketch-frame'),toastEl=$('#toast'),toastTimer;
+var ids=['home','about','services','projects','sketch-to-reality','contact'],links=$$('.pills a,.menu a'),menu=$('#menu'),bg=$('#bg'),dv=$('#detail-view'),dvBody=$('#dv-body'),dvCrumb=$('#dv-crumb'),skOverlay=$('#sketch-overlay'),skFrame=$('#sketch-frame'),toastEl=$('#toast'),toastTimer;
 function showToast(msg){toastEl.textContent=msg;toastEl.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove('on')},2400)}
 function go(id){if(dv.classList.contains('open'))closeDetail(true);if(skOverlay.classList.contains('open'))closeSketch(true);var el=$('#'+id);if(!el)return;var y=id==='home'?0:el.offsetTop;scrollTo({top:y,behavior:reduce?'auto':'smooth'})}
 $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href').slice(1);if(!id||!$('#'+id))return;e.preventDefault();toggle(false);go(id);if(history.replaceState)history.replaceState(null,'','#'+id)})});
@@ -444,6 +495,18 @@ function queueActive(){if(!activeTick)activeTick=requestAnimationFrame(active)}
 addEventListener('scroll',queueActive,{passive:true});active();
 /* reveal */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});$$('.rv').forEach(function(n){io.observe(n)});
+/* services click -> book consultation */
+$$('.srv-item').forEach(function(btn){btn.addEventListener('click',function(){
+ var srv=btn.dataset.service,f=$('#form');
+ $('#sent-box').classList.remove('on');f.style.display='grid';
+ $$('#type-chips .chip').forEach(function(c){c.classList.toggle('on',c.dataset.val==='Consultation')});
+ f.m.value='We would like to book a consultation for: '+srv+'. ';
+ go('contact');
+ if(history.replaceState)history.replaceState(null,'','#contact');
+ showToast('Selected service: '+srv);
+ setTimeout(function(){f.n.focus()},450);
+})});
+
 /* about tabs */
 $$('.tab').forEach(function(t){t.addEventListener('click',function(){
  $$('.tab').forEach(function(x){var on=x===t;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
