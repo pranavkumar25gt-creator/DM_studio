@@ -243,35 +243,6 @@ footer{padding:2.5rem 5vw calc(2.5rem + env(safe-area-inset-bottom,0px));display
 
 <section id="about"><div class="eyebrow rv">About the studio</div>
  <div class="two"><h2 class="t rv">Homes that listen to the <em>land</em> before they speak.</h2><p class="rv" style="--d:.15s">DM Design Studio is an architecture and interiors practice. We begin with the slope, the light and the weather, then draw the smallest building that does the most for the people inside it. Concrete, timber and glass are left honest, so every project ages with grace.</p></div>
- <div class="stats"><div class="rv"><b>12</b><span>Years of practice</span></div><div class="rv" style="--d:.1s"><b>48</b><span>Projects delivered</span></div><div class="rv" style="--d:.2s"><b>9</b><span>Design awards</span></div></div>
- <div class="tabs rv" role="tablist" aria-label="Studio details">
-  <button class="tab on" role="tab" aria-selected="true" data-tab="process">Process</button>
-  <button class="tab" role="tab" aria-selected="false" data-tab="team">Studio &amp; Team</button>
-  <button class="tab" role="tab" aria-selected="false" data-tab="awards">Awards &amp; Recognition</button>
- </div>
- <div class="panel on" id="tab-process" role="tabpanel">
-  <div class="process">
-   <div class="step"><b>01 · SITE &amp; CLIMATE</b><h3>Topographic listening</h3><p>We camp, survey sun angles, wind paths and water runoff before drawing a single wall. Every threshold is anchored to natural contours.</p></div>
-   <div class="step"><b>02 · SPATIAL CONCEPT</b><h3>Quiet geometry</h3><p>Massing is pared back to essential planes: cantilevered roofs for shade, deep reveals for glare control, and framed views to the horizon.</p></div>
-   <div class="step"><b>03 · MATERIALITY</b><h3>Honest surfaces</h3><p>Board-formed concrete, charred larch, basalt and raw brass are left untreated to weather alongside the surrounding hillside.</p></div>
-   <div class="step"><b>04 · CRAFT &amp; DELIVERY</b><h3>From detail to handover</h3><p>We oversee joinery, structural steel tolerances and landscape integration on site so the built work matches the quietness of the drawing.</p></div>
-  </div>
- </div>
- <div class="panel" id="tab-team" role="tabpanel">
-  <div class="team">
-   <div class="member"><div class="avatar">DM</div><h3>Daniela Mercer</h3><div class="role">Founding Principal · Architecture</div><p>Leads conceptual design and site strategy across residential and cultural commissions. Former visiting critic at AA School.</p></div>
-   <div class="member"><div class="avatar">MK</div><h3>Mateo Kovács</h3><div class="role">Partner · Interiors &amp; Materiality</div><p>Directs interior architecture, bespoke millwork and lighting. Focuses on tactile stone, timber joinery and acoustic calm.</p></div>
-   <div class="member"><div class="avatar">SL</div><h3>Sora Lindqvist</h3><div class="role">Associate · Landscape &amp; Sustainability</div><p>Integrates passive thermal mass, native planting and rainwater harvesting into every hillside and coastal masterplan.</p></div>
-  </div>
- </div>
- <div class="panel" id="tab-awards" role="tabpanel">
-  <div class="awards">
-   <div class="aw-row"><b>2025</b><div>Ridge House — National Architecture Medal (Residential Shortlist)</div><span>Highlands</span></div>
-   <div class="aw-row"><b>2024</b><div>Basalt Terrace — European Landscape &amp; Craft Prize</div><span>Winner</span></div>
-   <div class="aw-row"><b>2023</b><div>Amber Pavilion — Daylight &amp; Timber Citation</div><span>Commended</span></div>
-   <div class="aw-row"><b>2022</b><div>DM Design Studio — Emerging Practice of the Year</div><span>Finalist</span></div>
-  </div>
- </div>
 </section>
 
 <section id="services"><div class="eyebrow rv">Services</div><h2 class="t rv">Everything from first <em>sketch</em> to final polish.</h2>
@@ -341,13 +312,6 @@ footer{padding:2.5rem 5vw calc(2.5rem + env(safe-area-inset-bottom,0px));display
      <button type="button" class="chip" data-val="Interiors">Interiors</button>
      <button type="button" class="chip" data-val="Landscape / Pavilion">Landscape / Pavilion</button>
      <button type="button" class="chip" data-val="Consultation">Consultation</button>
-    </div>
-    <div class="q-label">Estimated budget</div>
-    <div class="chips" id="budget-chips" role="group" aria-label="Estimated budget">
-     <button type="button" class="chip" data-val="Under $500k">Under $500k</button>
-     <button type="button" class="chip on" data-val="$500k – $1.5M">$500k – $1.5M</button>
-     <button type="button" class="chip" data-val="$1.5M – $3M">$1.5M – $3M</button>
-     <button type="button" class="chip" data-val="$3M+">$3M+</button>
     </div>
     <div class="f"><input name="n" placeholder="Your name" autocomplete="name" required><input name="e" type="email" placeholder="Email address" autocomplete="email" required></div>
     <input name="loc" placeholder="Site location or city (optional)">
@@ -653,7 +617,7 @@ function bindChips(groupId){
  })});
  return function(){var on=box.querySelector('.chip.on');return on?on.dataset.val:val};
 }
-var getType=bindChips('type-chips'),getBudget=bindChips('budget-chips'),lastMailto='';
+var getType=bindChips('type-chips'),lastMailto='';
 $('#copy-email').addEventListener('click',function(){
  var em='info@dreammascot.com';
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(em).then(function(){showToast('Copied info@dreammascot.com')},function(){showToast(em)});
@@ -664,15 +628,15 @@ $('#form').addEventListener('submit',function(e){
  var f=e.target,n=f.n.value.trim(),m=f.e.value.trim(),loc=f.loc.value.trim(),t=f.m.value.trim(),ok=$('#ok');
  if(!n||!/^\S+@\S+\.\S+$/.test(m)||!t){ok.textContent='Please add your name, a valid email and a short message.';return}
  ok.textContent='';
- var pType=getType(),budget=getBudget(),ref='DM-'+Math.floor(1000+Math.random()*9000);
+ var pType=getType(),ref='DM-'+Math.floor(1000+Math.random()*9000);
  try{
   var saved=JSON.parse(localStorage.getItem('dm_enquiries')||'[]');
-  saved.push({ref:ref,name:n,email:m,location:loc,type:pType,budget:budget,message:t,at:new Date().toISOString()});
+  saved.push({ref:ref,name:n,email:m,location:loc,type:pType,message:t,at:new Date().toISOString()});
   localStorage.setItem('dm_enquiries',JSON.stringify(saved));
  }catch(_){}
  lastMailto='mailto:info@dreammascot.com?subject='+encodeURIComponent('['+ref+'] '+pType+' enquiry from '+n)
-  +'&body='+encodeURIComponent('Reference: '+ref+'\nProject Type: '+pType+'\nBudget: '+budget+(loc?'\nLocation: '+loc:'')+'\n\n'+t+'\n\n— '+n+' ('+m+')');
- $('#sent-summary').textContent='Thank you, '+n.split(' ')[0]+'. Your '+pType.toLowerCase()+' enquiry ('+budget+') has been logged under reference '+ref+'. We respond within two working days.';
+  +'&body='+encodeURIComponent('Reference: '+ref+'\nProject Type: '+pType+(loc?'\nLocation: '+loc:'')+'\n\n'+t+'\n\n— '+n+' ('+m+')');
+ $('#sent-summary').textContent='Thank you, '+n.split(' ')[0]+'. Your '+pType.toLowerCase()+' enquiry has been logged under reference '+ref+'. We respond within two working days.';
  f.style.display='none';$('#sent-box').classList.add('on');showToast('Enquiry '+ref+' saved');f.reset();
 });
 $('#mailto-btn').addEventListener('click',function(){if(lastMailto)location.href=lastMailto});
