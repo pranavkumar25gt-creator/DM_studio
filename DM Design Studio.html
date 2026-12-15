@@ -351,10 +351,10 @@ footer{padding:2.5rem 5vw calc(2.5rem + env(safe-area-inset-bottom,0px));display
 <body>
 <header id="hd">
  <a class="brand" href="#home" aria-label="DM Design Studio home"><img src="assets/logo.png" alt="DM Design Studio" width="1009" height="337" decoding="async"></a>
- <nav class="pills" aria-label="Primary"><a href="#home" class="on">Home</a><a href="#projects">Projects</a><a href="#services">Services</a><a href="#testimonials">Stories</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+ <nav class="pills" aria-label="Primary"><a href="#home" class="on">Home</a><a href="#projects">Projects</a><a href="#services">Services</a><a href="#stories">Stories</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
  <div class="acts"><a class="cta-pill" href="#contact"><span>Let’s talk</span><svg viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 8h26M19 1l7 7-7 7"/></svg></a><button class="burger" id="bg" aria-label="Menu" aria-expanded="false"><span><i></i><i></i></span></button></div>
 </header>
-<div class="menu" id="menu"><a href="#home" class="on">Home</a><a href="#projects">Projects</a><a href="#services">Services</a><a href="#testimonials">Stories</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+<div class="menu" id="menu"><a href="#home" class="on">Home</a><a href="#projects">Projects</a><a href="#services">Services</a><a href="#stories">Stories</a><a href="#about">About</a><a href="#contact">Contact</a></div>
 
 <div class="track" id="home">
  <div class="stage" id="stage">
@@ -466,53 +466,6 @@ footer{padding:2.5rem 5vw calc(2.5rem + env(safe-area-inset-bottom,0px));display
     </div>
    </div>
   </div>
- </div>
-</section>
-
-<section id="testimonials">
- <div class="eyebrow rv">Client Stories</div>
- <div class="testi-top">
-  <h2 class="t rv" style="margin:0">Homes lived in, <em>stories</em> shared.</h2>
-  <p class="testi-sub rv" style="--d:.08s">Hear directly from the homeowners and families living inside the spaces we’ve designed and delivered.</p>
- </div>
- <div class="testi-grid">
-  <article class="testi-card rv" style="--d:0s">
-   <div class="testi-media"><video controls playsinline preload="metadata" src="assets/Testimonials/testimonial-1.mp4"></video></div>
-   <div class="testi-meta">
-    <blockquote class="testi-quote">“Every room feels calm, balanced, and deeply personal—the studio translated our daily routine into spaces we never want to leave.”</blockquote>
-    <div class="testi-foot">
-     <div><h3 class="testi-title">Homeowner Residence</h3><p class="testi-loc">Turnkey Interiors · Story 01</p></div>
-    </div>
-   </div>
-  </article>
-  <article class="testi-card rv" style="--d:.06s">
-   <div class="testi-media"><video controls playsinline preload="metadata" src="assets/Testimonials/testimonial-2.mp4"></video></div>
-   <div class="testi-meta">
-    <blockquote class="testi-quote">“From material selection to final site execution, the team stayed transparent, detail-obsessed, and completely true to the design.”</blockquote>
-    <div class="testi-foot">
-     <div><h3 class="testi-title">Private Residence</h3><p class="testi-loc">Architecture &amp; Interiors · Story 02</p></div>
-    </div>
-   </div>
-  </article>
-  <article class="testi-card rv" style="--d:.12s">
-   <div class="testi-media"><video controls playsinline preload="metadata" src="assets/Testimonials/testimonial-3.mp4"></video></div>
-   <div class="testi-meta">
-    <blockquote class="testi-quote">“The joinery, lighting, and natural finishes came together effortlessly. Walking in on handover day exceeded every expectation.”</blockquote>
-    <div class="testi-foot">
-     <div><h3 class="testi-title">Family Home</h3><p class="testi-loc">Bespoke Interiors · Story 03</p></div>
-    </div>
-   </div>
-  </article>
-  <article class="testi-card rv" style="--d:.18s">
-   <div class="testi-media"><video controls playsinline preload="metadata" src="assets/Flat%20No.%20701%2C%20Tower%20C%20%28Green%20Lotus%20Utsav%29/701%20Testimonial.mp4"></video></div>
-   <div class="testi-meta">
-    <blockquote class="testi-quote">“Warm timber, soft light, and thoughtful storage throughout—Flat C-701 feels both effortlessly modern and immediately like home.”</blockquote>
-    <div class="testi-foot">
-     <div><h3 class="testi-title">Flat C-701</h3><p class="testi-loc">Green Lotus Utsav</p></div>
-     <button type="button" class="testi-link" data-open-proj="green-lotus-c701">View project →</button>
-    </div>
-   </div>
-  </article>
  </div>
 </section>
 
@@ -698,10 +651,10 @@ function frame(now){
 }
 layout();cacheMetrics();(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){layout();cacheMetrics()});addEventListener('load',function(){layout();cacheMetrics()});read();wakeHero();
 /* nav & routing */
-var ids=['home','projects','services','testimonials','about','contact'],links=$$('.pills a,.menu a'),menu=$('#menu'),bg=$('#bg'),dv=$('#detail-view'),dvBody=$('#dv-body'),dvCrumb=$('#dv-crumb'),toastEl=$('#toast'),toastTimer;
+var ids=['home','projects','services','about','contact'],links=$$('.pills a,.menu a'),menu=$('#menu'),bg=$('#bg'),dv=$('#detail-view'),dvBody=$('#dv-body'),dvCrumb=$('#dv-crumb'),toastEl=$('#toast'),toastTimer;
 function showToast(msg){toastEl.textContent=msg;toastEl.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove('on')},2400)}
 function go(id){if(dv.classList.contains('open'))closeDetail(true);var el=$('#'+id);if(!el)return;var y=id==='home'?0:el.offsetTop;scrollTo({top:y,behavior:reduce?'auto':'smooth'})}
-$$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href').slice(1);if(!id||!$('#'+id))return;e.preventDefault();toggle(false);go(id);if(history.replaceState)history.replaceState(null,'','#'+id)})});
+$$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href').slice(1);if(id==='stories'||id==='testimonials'){e.preventDefault();toggle(false);openStories();return}if(!id||!$('#'+id))return;e.preventDefault();toggle(false);go(id);if(history.replaceState)history.replaceState(null,'','#'+id)})});
 function toggle(o){menu.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);document.body.style.overflow=o||dv.classList.contains('open')?'hidden':''}
 bg.addEventListener('click',function(){toggle(!menu.classList.contains('open'))});
 addEventListener('keydown',function(e){
@@ -929,6 +882,27 @@ function openProject(slug,skipHash){
  $$('[data-go-proj]').forEach(function(b){b.addEventListener('click',function(){openProject(b.dataset.goProj)})});
  openDetail('#project/'+slug,skipHash);
 }
+var STORIES=[
+ {src:'assets/Testimonials/testimonial-1.mp4',quote:'“Every room feels calm, balanced, and deeply personal—the studio translated our daily routine into spaces we never want to leave.”',title:'Homeowner Residence',loc:'Turnkey Interiors · Story 01'},
+ {src:'assets/Testimonials/testimonial-2.mp4',quote:'“From material selection to final site execution, the team stayed transparent, detail-obsessed, and completely true to the design.”',title:'Private Residence',loc:'Architecture & Interiors · Story 02'},
+ {src:'assets/Testimonials/testimonial-3.mp4',quote:'“The joinery, lighting, and natural finishes came together effortlessly. Walking in on handover day exceeded every expectation.”',title:'Family Home',loc:'Bespoke Interiors · Story 03'},
+ {src:'assets/Flat%20No.%20701%2C%20Tower%20C%20%28Green%20Lotus%20Utsav%29/701%20Testimonial.mp4',quote:'“Warm timber, soft light, and thoughtful storage throughout—Flat C-701 feels both effortlessly modern and immediately like home.”',title:'Flat C-701',loc:'Green Lotus Utsav',proj:'green-lotus-c701'}
+];
+function openStories(skipHash){
+ stopVideos();window._dvKeyNav=null;
+ dvCrumb.textContent='Client Stories · DM Design Studio';
+ dvBody.innerHTML='<div class="eyebrow">Client Stories</div>'
+  +'<div class="testi-top"><h2 class="t" style="margin:0">Homes lived in, <em>stories</em> shared.</h2><p class="testi-sub">Hear directly from the homeowners and families living inside the spaces we’ve designed and delivered.</p></div>'
+  +'<div class="testi-grid">'+STORIES.map(function(s){
+   return '<article class="testi-card"><div class="testi-media"><video controls playsinline preload="metadata" src="'+s.src+'"></video></div>'
+    +'<div class="testi-meta"><blockquote class="testi-quote">'+s.quote+'</blockquote>'
+    +'<div class="testi-foot"><div><h3 class="testi-title">'+s.title+'</h3><p class="testi-loc">'+s.loc+'</p></div>'
+    +(s.proj?'<button type="button" class="testi-link" data-open-proj="'+s.proj+'">View project →</button>':'')
+    +'</div></div></article>';
+  }).join('')+'</div>';
+ $$('#dv-body [data-open-proj]').forEach(function(b){b.addEventListener('click',function(){openProject(b.dataset.openProj)})});
+ openDetail('#stories',skipHash);
+}
 function openDetail(hash,skipHash){
  currentHash=hash;
  dv.classList.add('open');dv.scrollTop=0;document.body.style.overflow='hidden';
@@ -936,8 +910,9 @@ function openDetail(hash,skipHash){
 }
 function closeDetail(skipHash){
  stopVideos();
+ var wasStories=currentHash==='#stories';
  dv.classList.remove('open');document.body.style.overflow=menu.classList.contains('open')?'hidden':'';
- if(!skipHash&&history.pushState)history.pushState(null,'','#projects');
+ if(!skipHash&&history.pushState)history.pushState(null,'',wasStories?'#home':'#projects');
 }
 $('#dv-back').addEventListener('click',function(){closeDetail()});
 $('#dv-share').addEventListener('click',function(){
@@ -950,6 +925,7 @@ $('#proj-grid').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key
 function handleHash(){
  var h=location.hash;
  if(h.indexOf('#project/')===0)openProject(h.slice(9),true);
+ else if(h==='#stories'||h==='#testimonials')openStories(true);
  else if(dv.classList.contains('open'))closeDetail(true);
 }
 addEventListener('hashchange',handleHash);handleHash();
