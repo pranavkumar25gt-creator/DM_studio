@@ -8,10 +8,9 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="assets/hero-front-4k.png" media="(min-width:901px)">
-<link rel="preload" as="image" href="assets/hero-front-mobile.png" media="(max-width:900px)">
 <link rel="preload" as="image" href="assets/hero-sky.webp">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@500;600;700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&family=Inter:wght@500;600;700;800&family=Pinyon+Script&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&family=Inter:wght@500;600;700;800&family=Pinyon+Script&display=swap"></noscript>
 <style>
 :root{--cream:#fbeee0;--bg:#131415;--line:rgba(255,255,255,.62);--ease:cubic-bezier(.2,.8,.2,1);color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -46,7 +45,7 @@ header.solid .brand img{height:46px}
 .stage:before{content:"";position:absolute;inset:0 0 auto 0;height:18%;background:linear-gradient(#323438,transparent);pointer-events:none;z-index:2}
 .cv{position:absolute;transform-origin:50% 66%;will-change:transform;backface-visibility:hidden;user-select:none}
 .cv>*{position:absolute}
-.bg,.fg{inset:0;transform:translateZ(0);backface-visibility:hidden}.bg{background-image:url(assets/hero-sky.webp);background-size:100% 100%}.fg{background-image:url(assets/hero-front-4k.png);background-size:100% auto;background-position:center bottom;background-repeat:no-repeat;pointer-events:none}
+.bg,.fg{inset:0;transform:translateZ(0);backface-visibility:hidden}.bg{background-image:url(assets/hero-sky.webp);background-size:100% 100%}.fg{background-image:url(assets/hero-front-4k.webp);background-size:100% auto;background-position:center bottom;background-repeat:no-repeat;pointer-events:none}
 #dm{left:0;top:0;white-space:nowrap;font-family:'Cormorant Garamond','Didot','Bodoni MT',Georgia,serif;font-weight:400;line-height:1;letter-spacing:.04em;font-size:100px;pointer-events:none;will-change:transform,opacity;color:rgba(251,238,224,.5);background:linear-gradient(180deg,rgba(255,248,238,.76) 0%,rgba(251,238,224,.48) 50%,rgba(251,238,224,.22) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 6px 28px rgba(0,0,0,.35))}
 #word{left:0;top:0;white-space:nowrap;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-weight:800;line-height:1;letter-spacing:-.045em;color:var(--cream);font-size:100px;transform-origin:50% 0}
 #word i{font-style:normal;display:inline-block;will-change:transform}
@@ -265,7 +264,7 @@ footer{padding:2.5rem 5vw calc(2.5rem + env(safe-area-inset-bottom,0px));display
 @media(max-width:1280px){.pills a{padding:0 12px;font-size:11px}}
 @media(max-width:1100px){.pills a{padding:0 9px;font-size:10.5px}.acts .cta-pill{padding:0 14px}.process{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){
- .track{height:240svh}.stage{perspective:none}#dm{filter:none}.fg{background-image:url(assets/hero-front-mobile.png)}
+ .track{height:240svh}.stage{perspective:none}#dm{filter:none}.fg{background-image:url(assets/hero-front-mobile.webp)}
  header{display:flex;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top,0px)) 5vw 14px}
  .pills{display:none}.burger{display:grid}.acts{gap:10px}.acts .cta-pill{padding:0 14px;height:40px}.acts .cta-pill span{display:none}
  .two,.f,.contact-wrap,.dv-grid,.team,.process,.card.stack-card,.str-card,.srv-shell,.srv-grid,.srv-list{grid-template-columns:1fr}
@@ -511,13 +510,13 @@ footer{padding:2.5rem 5vw calc(2.5rem + env(safe-area-inset-bottom,0px));display
   </div>
   <div class="ab-reels">
    <figure class="ab-reel rv" id="ab-film" style="margin:0">
-    <video playsinline preload="metadata" src="assets/About/about-1.mp4#t=0.5"></video>
+    <video playsinline preload="none" poster="assets/thumbs/sector-15-pkl.jpg" data-src="assets/About/about-1.mp4"></video>
     <span class="ab-chip">Studio Film</span>
     <button type="button" class="ab-play" aria-label="Play the studio film"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
     <figcaption class="ab-cap"><h4>Inside DM Design Studio</h4><span>Watch our story · 1:31</span></figcaption>
    </figure>
    <figure class="ab-reel offset rv" id="ab-reel" style="margin:0;--d:.12s">
-    <video data-ambient muted loop playsinline preload="none" src="assets/About/about-2.mp4"></video>
+    <video data-ambient muted loop playsinline preload="none" poster="assets/thumbs/green-lotus-c701.jpg" data-src="assets/About/about-2.mp4"></video>
     <span class="ab-chip"><i></i>On site</span>
     <figcaption class="ab-cap" style="right:112px"><h4>Crafted in detail</h4><span>From site to finish</span></figcaption>
     <button type="button" class="ab-toggle" aria-label="Pause video"><svg class="pse" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="res" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
@@ -905,34 +904,31 @@ document.addEventListener('play',function(e){var v=e.target;if(v&&v.tagName==='V
  var film=$('#ab-film'),reel=$('#ab-reel');
  if(film){
   var fv=film.querySelector('video');
-  film.querySelector('.ab-play').addEventListener('click',function(){fv.controls=true;fv.muted=false;var p=fv.play();if(p&&p.catch)p.catch(function(){})});
+  film.querySelector('.ab-play').addEventListener('click',function(){if(!fv.getAttribute('src')&&fv.dataset.src)fv.src=fv.dataset.src;fv.controls=true;fv.muted=false;var p=fv.play();if(p&&p.catch)p.catch(function(){})});
   fv.addEventListener('play',function(){film.classList.add('playing')});
   fv.addEventListener('pause',function(){if(!fv.ended)film.classList.remove('playing')});
   fv.addEventListener('ended',function(){film.classList.remove('playing');fv.controls=false;fv.currentTime=.5});
  }
  if(reel){
-  var rv=reel.querySelector('video'),snd=reel.querySelector('.ab-sound'),tgl=reel.querySelector('.ab-toggle'),seen=false,userPaused=false;
+  var rv=reel.querySelector('video'),snd=reel.querySelector('.ab-sound'),tgl=reel.querySelector('.ab-toggle'),seen=false,userPaused=isTouch;
+  function loadReel(){if(!rv.getAttribute('src')&&rv.dataset.src)rv.src=rv.dataset.src}
   function syncToggle(){var p=rv.paused;tgl.classList.toggle('paused',p);tgl.setAttribute('aria-label',p?'Resume video':'Pause video')}
   rv.addEventListener('play',syncToggle);rv.addEventListener('pause',syncToggle);syncToggle();
-  if('IntersectionObserver' in window){
-   var reelT=0;
+  if('IntersectionObserver' in window&&!isTouch){
    new IntersectionObserver(function(es){es.forEach(function(e){
-    clearTimeout(reelT);
     if(e.isIntersecting){
-     if(!userPaused&&(!reduce||seen)){
-      reelT=setTimeout(function(){var p=rv.play();if(p&&p.catch)p.catch(function(){})},isTouch?350:0);
-     }
+     if(!userPaused&&(!reduce||seen)){loadReel();var p=rv.play();if(p&&p.catch)p.catch(function(){})}
      seen=true;
-    }else rv.pause();
+    }else if(!rv.paused)rv.pause();
    })},{threshold:.35}).observe(reel);
   }
   tgl.addEventListener('click',function(){
-   if(rv.paused){userPaused=false;if(!rv.muted)stopVideos(rv);var p=rv.play();if(p&&p.catch)p.catch(function(){})}
+   if(rv.paused){userPaused=false;loadReel();if(!rv.muted)stopVideos(rv);var p=rv.play();if(p&&p.catch)p.catch(function(){})}
    else{userPaused=true;rv.pause()}
   });
   snd.addEventListener('click',function(){
    rv.muted=!rv.muted;snd.classList.toggle('unmuted',!rv.muted);snd.setAttribute('aria-label',rv.muted?'Turn sound on':'Turn sound off');
-   if(!rv.muted){userPaused=false;stopVideos(rv);var p=rv.play();if(p&&p.catch)p.catch(function(){})}
+   if(!rv.muted){userPaused=false;loadReel();stopVideos(rv);var p=rv.play();if(p&&p.catch)p.catch(function(){})}
   });
  }
  var counts={projects:$$('#proj-grid .stack-item').length,services:$$('#services .srv-item').length};
