@@ -1,8 +1,9 @@
 {
-  "rewrites": [
+  "redirects": [
     {
-      "source": "/",
-      "destination": "/DM Design Studio.html"
+      "source": "/DM%20Design%20Studio.html",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "headers": [
